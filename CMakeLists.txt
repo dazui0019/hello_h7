@@ -45,12 +45,21 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    ${CMAKE_CURRENT_SOURCE_DIR}/App/app.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/App/hal_port.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/CMSIS-View/EventRecorder/Source/EventRecorder.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
+    ${CMAKE_CURRENT_SOURCE_DIR}/App
+    ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/CMSIS-View/EventRecorder/Config
+    ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/CMSIS-View/EventRecorder/Include
 )
+
+# include(App/logs/sources.cmake)
+# include(App/shell/sources.cmake)
 
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE

@@ -1,0 +1,9 @@
+[submodule "Libraries/lwrb"]
+	path = Libraries/lwrb
+	url = git@github.com:MaJerle/lwrb.git
+[submodule "Libraries/lwshell"]
+	path = Libraries/lwshell
+	url = git@github.com:MaJerle/lwshell.git
+[submodule "Libraries/CMSIS-View"]
+	path = Libraries/CMSIS-View
+	url = git@github.com:ARM-software/CMSIS-View.git
