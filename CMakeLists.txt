@@ -58,8 +58,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Libraries/CMSIS-View/EventRecorder/Include
 )
 
-# include(App/logs/sources.cmake)
-# include(App/shell/sources.cmake)
+include(App/logs/sources.cmake)
+include(App/shell/sources.cmake)
 
 # Add project symbols (macros)
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE

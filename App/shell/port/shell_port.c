@@ -5,10 +5,11 @@
 #include "usart.h"
 #include "stdbool.h"
 #include <string.h>
+#include "hal_port.h"
 
 #define SHELL_TX_TIMEOUT_TICKS 100U /* DMA发送超时时间, 数据量大时需要根据波特率来调整 */
 
-__NON_CACHEABLE static uint8_t uartRxBuffer[UART_RX_BUFFER_SIZE];
+__DMA_BUFFER static uint8_t uartRxBuffer[UART_RX_BUFFER_SIZE];
 static __IO uint32_t uwNbReceivedChars;
 
 /* 接收任务使用 */
@@ -39,13 +40,13 @@ bool shell_port_transmit(const uint8_t *data, uint16_t len)
     }
 
     /* HAL 默认的 DMA 错误回调会同时停止接收。 */
-    HAL_NVIC_DisableIRQ(GPDMA1_Channel2_IRQn);
+    HAL_NVIC_DisableIRQ(DMA1_Stream1_IRQn);
     HAL_StatusTypeDef status = HAL_UART_Transmit_DMA(&huart1, data, len);
     if (status == HAL_OK)
     {
         huart1.hdmatx->XferErrorCallback = shell_tx_dma_error;
     }
-    HAL_NVIC_EnableIRQ(GPDMA1_Channel2_IRQn);
+    HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
     if (status != HAL_OK)
     {
         return false;
@@ -55,9 +56,9 @@ bool shell_port_transmit(const uint8_t *data, uint16_t len)
     /* 故障处理 */
     if (done != osOK || HAL_DMA_GetError(huart1.hdmatx) != HAL_DMA_ERROR_NONE)
     {
-        HAL_NVIC_DisableIRQ(GPDMA1_Channel2_IRQn);
+        HAL_NVIC_DisableIRQ(DMA1_Stream1_IRQn);
         (void)HAL_UART_AbortTransmit(&huart1);
-        HAL_NVIC_EnableIRQ(GPDMA1_Channel2_IRQn);
+        HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
 
         /* 超时和发送完成可能同时发生，检查本次传输的最后一次通知。 */
         done = osSemaphoreAcquire(dma_tx_sem, 0U);

@@ -9,6 +9,7 @@
 #include "shell_log_buffer.h"
 #include "shell_work.h"
 #include <string.h>
+#include "hal_port.h"
 
 static const char shell_prompt[] = "shell:~$ ";
 static const lwshell_t *shell_instance;
@@ -26,7 +27,7 @@ const static osThreadAttr_t shellRcvTask_attributes = {
 };
 
 static osSemaphoreId_t shellTxSemaphore;
-static uint8_t rb_txBuffer[TX_RB_SIZE] = {0};
+__DMA_BUFFER static uint8_t rb_txBuffer[TX_RB_SIZE] = {0};
 static lwrb_t tx_rb;                                    // DMA TX
 static osThreadId_t shellTxTaskHandle;
 const static osThreadAttr_t shellTxTask_attributes = {
