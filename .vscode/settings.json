@@ -1,0 +1,53 @@
+{
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/Debug/compile_commands.json",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build/Debug",
+        "--query-driver=D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-i686-arm-none-eabi/bin/arm-none-eabi-gcc.exe"
+    ],
+    "cortex-debug.openocdPath": "D:/Toolchain/openocd-mingw64/bin/openocd.exe",
+    "actionButtons": {
+        "reloadButton": "$(refresh)",
+        "loadNpmCommands": false,
+        "commands": [
+            {
+                "name": "$(tools) Build",
+                "saveAll": true,
+                "useVsCodeApi": true,
+                "command": "workbench.action.tasks.runTask",
+                "args": ["CMake: Build Debug"]
+            },
+            {
+                "name": "$(trash) Clean",
+                "useVsCodeApi": true,
+                "command": "workbench.action.tasks.runTask",
+                "args": ["CMake: Clean Debug"]
+            },
+            {
+                "name": "$(sync) Rebuild",
+                "saveAll": true,
+                "useVsCodeApi": true,
+                "command": "workbench.action.tasks.runTask",
+                "args": ["CMake: Rebuild Debug"]
+            },
+            {
+                "name": "$(arrow-down) Flash",
+                "saveAll": true,
+                "useVsCodeApi": true,
+                "command": "workbench.action.tasks.runTask",
+                "args": ["OpenOCD: Flash Debug"]
+            },
+            {
+                "name": "$(debug-alt) Debug",
+                "saveAll": true,
+                "useVsCodeApi": true,
+                "command": "workbench.action.debug.start"
+            },
+            {
+                "name": "$(circuit-board) CubeMX",
+                "useVsCodeApi": true,
+                "command": "workbench.action.tasks.runTask",
+                "args": ["CubeMX: Open Project"]
+            }
+        ]
+    }
+}

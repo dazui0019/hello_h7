@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32H750: CMSIS-DAP",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "CMake: Build Debug",
+            "executable": "${workspaceFolder}/build/Debug/hello_h7.elf",
+            "servertype": "openocd",
+            "serverpath": "${config:cortex-debug.openocdPath}",
+            "armToolchainPath": "D:/Toolchain/arm-gnu-toolchain-15.2.rel1-mingw-w64-i686-arm-none-eabi/bin",
+            "configFiles": ["${workspaceFolder}/.vscode/openocd.cfg"],
+            "rtos": "FreeRTOS",
+            "runToEntryPoint": "main"
+        }
+    ]
+}
